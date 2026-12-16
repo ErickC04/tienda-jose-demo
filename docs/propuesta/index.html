@@ -90,6 +90,8 @@ mark{background:#fff200;color:#000;padding:1px 6px;border-radius:3px;font-weight
 
 /* Plataformas */
 .plat{display:grid;gap:18px}
+.plat-note{margin-top:26px;max-width:760px;border-top:1.5px dashed var(--carbon-3);padding-top:16px;color:var(--carbon-3)}
+.plat-note b{color:var(--carbon)}
 .card{background:#fff;border:1px solid var(--carbon);padding:24px 22px;display:grid;gap:10px;align-content:start;position:relative}
 .card::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:8px;background:var(--carbon)}
 .card.rec{border-width:2px;box-shadow:7px 7px 0 var(--amarillo)}
@@ -146,7 +148,7 @@ footer a{display:inline-block;padding:12px 8px;margin:-12px -8px;color:var(--mut
   .tiras{grid-template-columns:repeat(4,1fr);gap:14px}
   .tiras img:nth-child(4){display:block}
   .cols{grid-template-columns:1fr 1fr;gap:36px;align-items:start}
-  .plat{grid-template-columns:repeat(3,1fr);gap:22px}
+  .plat{grid-template-columns:repeat(2,1fr);gap:26px}
   .inv .in{grid-template-columns:1fr 1fr;gap:20px 56px;align-items:start}
   .inv .in>h2,.inv .in>.big{grid-column:1}
   .inv .in .right{grid-column:2;grid-row:1/span 3}
@@ -245,13 +247,8 @@ footer a{display:inline-block;padding:12px 8px;margin:-12px -8px;color:var(--mut
         <p class="cost">Desde $374 al mes</p>
         <p>Tiene plantillas gratuitas que se personalizan con su marca. Para dejarla con un diseño a medida, como el de su demo, se necesita un plan de pago, desde $374 al mes.</p>
       </article>
-      <article class="card">
-        <span class="ltr" aria-hidden="true">C</span>
-        <h3>WooCommerce (WordPress)</h3>
-        <p class="cost">Hosting desde $60 al mes</p>
-        <p>Sin mensualidad de plataforma; solo paga el hosting, entre $60 y $320 al mes según el plazo que contrate (por un año suele salir más barato). Es la opción de menor costo mensual, pero necesita actualizaciones periódicas y, después de los 30 días de soporte, requiere una guía sencilla de mantenimiento, por servicio o con otro desarrollador.</p>
-      </article>
     </div>
+    <p class="plat-note"><b>También puedo hacerla en WooCommerce (WordPress).</b> Sin mensualidad de plataforma; solo paga el hosting, entre $60 y $320 al mes según el plazo que contrate (por un año suele salir más barato). Es la opción de menor costo mensual, pero necesita actualizaciones periódicas y, después de los 30 días de soporte, requiere una guía sencilla de mantenimiento, por servicio o con otro desarrollador.</p>
   </div>
 </section>
 
