@@ -90,12 +90,10 @@ mark{background:#fff200;color:#000;padding:1px 6px;border-radius:3px;font-weight
 
 /* Plataformas */
 .plat{display:grid;gap:18px}
-.plat-note{margin-top:26px;max-width:760px;border-top:1.5px dashed var(--carbon-3);padding-top:16px;color:var(--carbon-3)}
-.plat-note b{color:var(--carbon)}
+.plat-note{margin-top:22px;max-width:760px;font-size:16px;line-height:1.5;color:var(--muted)}
 .card{background:#fff;border:1px solid var(--carbon);padding:24px 22px;display:grid;gap:10px;align-content:start;position:relative}
 .card::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:8px;background:var(--carbon)}
-.card.rec{border-width:2px;box-shadow:7px 7px 0 var(--amarillo)}
-.card.rec::before{background:var(--amarillo);height:10px;border-bottom:2px solid var(--carbon)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
 .card .tag{display:inline-block;width:max-content;background:var(--amarillo);color:var(--carbon);font-size:16px;font-weight:700;padding:3px 10px;border:1.5px solid var(--carbon)}
 .card .ltr{font-family:var(--head);font-size:44px;line-height:1;color:var(--carbon)}
 .card .cost{font-family:var(--head);font-size:24px;line-height:1.2}
@@ -176,7 +174,7 @@ footer a{display:inline-block;padding:12px 8px;margin:-12px -8px;color:var(--mut
       <ul>
         <li>Tienda completa con sus aproximadamente 100 productos, fotos con ajuste básico, pagos, envíos, dominio e Instagram y Facebook conectados</li>
         <li><b>Inversión</b><span class="precio">$9,500 MXN</span>en 3 pagos ($3,500 · $3,000 · $3,000)</li>
-        <li><b>Mensualidad de la plataforma, aparte</b>Shopify desde $399/mes · Tiendanube desde $374/mes (plan de pago para diseño a medida) · WooCommerce: hosting entre $60 y $320/mes</li>
+        <li><b>Mensualidad de la plataforma, aparte</b>Shopify desde $399/mes · Tiendanube desde $374/mes (plan de pago para diseño a medida)</li>
         <li><b>Tiempo</b>Lista en 10 días hábiles desde que tengo todo su material. Si hay ajustes que requieran más trabajo, la fecha puede extenderse.</li>
       </ul>
     </aside>
@@ -235,20 +233,19 @@ footer a{display:inline-block;padding:12px 8px;margin:-12px -8px;color:var(--mut
     <h2 id="plataforma">Elija su plataforma</h2>
     <div class="plat">
       <article class="card rec">
-        <span class="tag">Recomendada</span>
-        <span class="ltr" aria-hidden="true">A</span>
+        <div class="chead"><span class="ltr" aria-hidden="true">A</span><span class="tag">Recomendada</span></div>
         <h3>Shopify</h3>
         <p class="cost">Desde $399 al mes</p>
         <p>Es la más sencilla de administrar: usted sube productos, ve pedidos y cobra desde un panel claro, con soporte de la propia plataforma.</p>
       </article>
       <article class="card">
-        <span class="ltr" aria-hidden="true">B</span>
+        <div class="chead"><span class="ltr" aria-hidden="true">B</span></div>
         <h3>Tiendanube</h3>
         <p class="cost">Desde $374 al mes</p>
         <p>Tiene plantillas gratuitas que se personalizan con su marca. Para dejarla con un diseño a medida, como el de su demo, se necesita un plan de pago, desde $374 al mes.</p>
       </article>
     </div>
-    <p class="plat-note"><b>También puedo hacerla en WooCommerce (WordPress).</b> Sin mensualidad de plataforma; solo paga el hosting, entre $60 y $320 al mes según el plazo que contrate (por un año suele salir más barato). Es la opción de menor costo mensual, pero necesita actualizaciones periódicas y, después de los 30 días de soporte, requiere una guía sencilla de mantenimiento, por servicio o con otro desarrollador.</p>
+    <p class="plat-note">También es posible hacerla en WooCommerce, que no tiene mensualidad de plataforma (solo hosting), aunque requiere más mantenimiento. Si le interesa, lo platicamos aparte.</p>
   </div>
 </section>
 
@@ -274,7 +271,6 @@ footer a{display:inline-block;padding:12px 8px;margin:-12px -8px;color:var(--mut
     <h2 id="aparte">Costos aparte</h2>
     <ul class="checks">
       <li>Mensualidad de la plataforma, según la que elija (se paga directo a ella)</li>
-      <li>Hosting, si elige WooCommerce</li>
       <li>Comisión del procesador de pagos: la pasarela cobra generalmente un porcentaje de cada venta</li>
       <li>Paquetería y envíos</li>
       <li>Renovación anual del dominio</li>
