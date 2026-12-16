@@ -6,7 +6,7 @@
 <title>Propuesta de tienda en línea | Nia Design</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Propuesta de tienda en línea para Nia Design, preparada para José Mendoza.">
-<meta name="theme-color" content="#1d1b19">
+<meta name="theme-color" content="#faf8f4">
 <link rel="icon" type="image/png" sizes="32x32" href="../wp-content/themes/nia-telar/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="../wp-content/themes/nia-telar/assets/img/apple-touch-icon.png">
 <link rel="preload" href="../wp-content/themes/nia-telar/assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,88 +17,116 @@
 :root{
   --crudo:#faf8f4;--crudo-2:#f2eee6;--crudo-3:#e7e1d6;
   --carbon:#1d1b19;--carbon-3:#4a4540;
-  --amarillo:#ffcc29;--line:#e2dbcf;--muted:#5a544d;
-  --wa:#1d1b19;
+  --amarillo:#ffcc29;--amarillo-2:#ffd95c;--line:#e2dbcf;--muted:#5a544d;
   --head:Gloock,Georgia,serif;--body:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --ease:cubic-bezier(.22,.61,.36,1);
+  --greca:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'%3E%3Cpath d='M0 15h4v-4h4V7h4V3h8v4h4v4h4v4h4' fill='none' stroke='%231d1b19' stroke-width='2'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--crudo);color:var(--carbon);font-family:var(--body);font-size:17px;line-height:1.55;padding-bottom:92px}
 img{display:block;max-width:100%}
 a{color:inherit}
-.wrap{width:min(100% - 40px,880px);margin-inline:auto}
+.wrap{width:min(100% - 40px,1040px);margin-inline:auto}
 h1,h2{font-family:var(--head);font-weight:400;line-height:1.12;letter-spacing:-.005em}
-h1{font-size:clamp(28px,7vw,46px)}
-h2{font-size:clamp(25px,5.6vw,33px);margin-bottom:16px}
-h3{font-family:var(--body);font-size:19px;font-weight:700;line-height:1.3}
-section{padding-block:30px;border-top:1px solid var(--line)}
-section:first-of-type{border-top:0}
+h1{font-size:clamp(28px,7.4vw,56px)}
+h2{font-size:clamp(26px,5.8vw,38px);margin-bottom:18px}
+h3{font-family:var(--body);font-size:20px;font-weight:700;line-height:1.3}
+section{padding-block:clamp(34px,6vw,64px)}
+section.alt{background:var(--crudo-2)}
 
 /* Marcadores para completar */
-mark{background:#fff200;color:#000;padding:1px 6px;border-radius:3px;font-weight:700;box-shadow:0 0 0 1.5px #000 inset;white-space:normal}
+mark{background:#fff200;color:#000;padding:1px 6px;border-radius:3px;font-weight:700;box-shadow:0 0 0 1.5px #000 inset}
+
+/* Greca y ornamento de la marca */
+.greca{height:16px;background:var(--greca) 0 0/32px 16px repeat-x var(--amarillo)}
+.orn{display:flex;align-items:center;gap:14px;color:var(--carbon);width:min(100% - 40px,1040px);margin-inline:auto}
+.orn span{flex:1;border-top:1.5px dashed currentColor;opacity:.35}
+.orn svg{width:96px;height:24px;flex:none;overflow:visible}
+.orn .o-stitch{fill:none;stroke:currentColor;stroke-width:1.5;stroke-dasharray:3 3;opacity:.6}
+.orn .o-knot{fill:var(--amarillo);stroke:currentColor;stroke-width:1}
+.orn .o-dia{fill:var(--amarillo);stroke:currentColor;stroke-width:1.2}
+.orn .o-core{fill:currentColor}
 
 /* Encabezado */
-.top{background:var(--carbon);color:#fff}
-.top .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
-.top img{width:40px;height:40px;object-fit:cover}
-.top span{font-size:16px;font-weight:600;letter-spacing:.02em}
-.hero{padding-block:20px 0}
-.photo{height:110px;margin-top:22px;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
-.hero p{margin-top:10px;color:var(--muted)}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding-block:12px}
+.top img{width:54px;height:54px;object-fit:cover;border:2px solid var(--carbon)}
+.top b{display:block;font-family:var(--head);font-weight:400;font-size:24px;line-height:1.05}
+.top small{display:block;font-size:16px;color:var(--muted);line-height:1.2}
+
+/* Hero */
+.hero{padding-block:clamp(18px,5vw,56px)}
+.hero-grid{display:grid;gap:16px;grid-template-areas:"txt" "box" "pic"}
+.hero-txt{grid-area:txt}
+.hero-txt p{margin-top:6px;font-size:16px;color:var(--muted)}
+.hero-box{grid-area:box}
+.hero-pic{grid-area:pic;position:relative;height:150px;overflow:hidden;border:2px solid var(--carbon)}
+.hero-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
 
 /* Resumen */
-.resumen{background:#fff;border:2px solid var(--carbon);box-shadow:6px 6px 0 var(--amarillo);padding:18px 18px;margin-block:18px 8px}
-.resumen h2{margin-bottom:14px}
-.resumen ul{list-style:none;padding:0;display:grid;gap:11px}
-.resumen li{padding-left:0}
+.resumen{background:#fff;border:2px solid var(--carbon);box-shadow:7px 7px 0 var(--amarillo);padding:16px 18px}
+.resumen h2{margin-bottom:10px;font-size:clamp(24px,5.4vw,32px)}
+.resumen ul{list-style:none;padding:0;display:grid;gap:9px;font-size:16px;line-height:1.42}
 .resumen b{display:block;font-size:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--carbon-3);font-weight:700}
-.resumen .precio{display:block;font-family:var(--head);font-size:clamp(27px,7vw,34px);line-height:1.15}
+.resumen .precio{display:block;font-family:var(--head);font-size:clamp(28px,7vw,36px);line-height:1.15}
+
+/* Objetivo + fotos */
+.obj{max-width:720px}
+.obj p{font-size:19px}
+.tiras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.tiras img{width:100%;aspect-ratio:1;object-fit:cover;border:2px solid var(--carbon)}
+.tiras img:nth-child(4){display:none}
 
 /* Listas */
-.checks,.nots{list-style:none;padding:0;display:grid;gap:12px}
-.checks li,.nots li{position:relative;padding-left:34px}
-.checks li::before{content:"";position:absolute;left:3px;top:.42em;width:15px;height:8px;border-left:3px solid var(--carbon);border-bottom:3px solid var(--carbon);transform:rotate(-45deg)}
-.nots li::before{content:"";position:absolute;left:4px;top:.72em;width:14px;height:3px;background:var(--carbon-3)}
-.note{margin-top:14px;color:var(--muted)}
+.cols{display:grid;gap:30px}
+.checks,.nots{list-style:none;padding:0;display:grid;gap:13px}
+.checks li,.nots li{position:relative;padding-left:40px}
+.checks li::before{content:"";position:absolute;left:0;top:.1em;width:26px;height:26px;background:var(--amarillo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1b19' stroke-width='3'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/18px no-repeat;border:1.5px solid var(--carbon)}
+.nots li::before{content:"";position:absolute;left:0;top:.1em;width:26px;height:26px;border:1.5px dashed var(--carbon-3);background:var(--crudo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a4540' stroke-width='2.5'%3E%3Cpath d='M7 12h10'/%3E%3C/svg%3E") center/18px no-repeat}
+.sub{margin-bottom:14px;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);padding:24px 22px}
+.panel h2{font-size:clamp(24px,5.2vw,30px)}
 
 /* Plataformas */
-.plat{display:grid;gap:16px}
-.card{background:#fff;border:1px solid var(--line);padding:22px 20px;display:grid;gap:10px;align-content:start}
-.card.rec{border:2px solid var(--carbon);box-shadow:6px 6px 0 var(--amarillo)}
-.card .tag{display:inline-block;width:max-content;background:var(--amarillo);color:var(--carbon);font-size:16px;font-weight:700;padding:3px 10px}
+.plat{display:grid;gap:18px}
+.card{background:#fff;border:1px solid var(--carbon);padding:24px 22px;display:grid;gap:10px;align-content:start;position:relative}
+.card::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:8px;background:var(--carbon)}
+.card.rec{border-width:2px;box-shadow:7px 7px 0 var(--amarillo)}
+.card.rec::before{background:var(--amarillo);height:10px;border-bottom:2px solid var(--carbon)}
+.card .tag{display:inline-block;width:max-content;background:var(--amarillo);color:var(--carbon);font-size:16px;font-weight:700;padding:3px 10px;border:1.5px solid var(--carbon)}
+.card .ltr{font-family:var(--head);font-size:44px;line-height:1;color:var(--carbon)}
 .card .cost{font-family:var(--head);font-size:24px;line-height:1.2}
 
 /* Inversión */
-.inv{background:var(--carbon);color:#fff;padding:26px 20px;border-top:0}
+.inv{background:var(--carbon);color:#fff;padding:0}
+.inv .in{padding-block:clamp(34px,6vw,60px);display:grid;gap:22px}
 .inv h2{color:#fff}
-.inv .big{font-family:var(--head);font-size:clamp(34px,9vw,46px);line-height:1.1;margin-bottom:6px}
-.inv p+p{margin-top:12px}
-.pagos{list-style:none;padding:0;display:grid;gap:10px;margin-block:16px}
-.pagos li{display:flex;gap:14px;align-items:baseline;border-top:1px solid rgba(255,255,255,.22);padding-top:10px}
-.pagos b{font-family:var(--head);font-weight:400;font-size:24px;min-width:92px}
-.garantia{margin-top:16px;border-left:4px solid var(--amarillo);padding-left:14px}
-.inv mark{box-shadow:0 0 0 1.5px #000 inset}
+.inv .big{font-family:var(--head);font-size:clamp(40px,10vw,64px);line-height:1.05;color:var(--amarillo)}
+.pagos{list-style:none;padding:0;display:grid;gap:12px}
+.pagos li{display:flex;gap:16px;align-items:baseline;border-top:1px solid rgba(255,255,255,.25);padding-top:12px}
+.pagos b{font-family:var(--head);font-weight:400;font-size:28px;min-width:104px}
+.garantia{border:1.5px solid var(--amarillo);padding:16px 18px}
+.garantia b{color:var(--amarillo)}
 
 /* Pasos */
 .pasos{list-style:none;padding:0;counter-reset:p;display:grid;gap:14px}
-.pasos li{counter-increment:p;position:relative;padding-left:52px;min-height:38px;display:flex;align-items:center}
-.pasos li::before{content:counter(p);position:absolute;left:0;top:50%;transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;background:var(--amarillo);font-family:var(--head);font-size:20px}
+.pasos li{counter-increment:p;position:relative;padding-left:58px;min-height:44px;display:flex;align-items:center}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;background:var(--amarillo);border:2px solid var(--carbon);font-family:var(--head);font-size:22px}
+.plazo{margin-top:22px;background:#fff;border:1.5px dashed var(--carbon);padding:16px 18px}
 
 /* Cierre */
-.cierre{text-align:left}
-.cierre h2{margin-bottom:18px}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:14px 24px;background:var(--carbon);color:#fff;font-weight:700;font-size:18px;text-decoration:none;border:2px solid var(--carbon);position:relative;overflow:hidden;isolation:isolate;transition:color .35s var(--ease)}
-.btn::before{content:"";position:absolute;inset:0;background:var(--amarillo);transform:translateX(-101%);transition:transform .4s var(--ease);z-index:-1}
+.cierre{background:var(--amarillo);text-align:center;padding-block:clamp(40px,7vw,72px)}
+.cierre h2{max-width:20em;margin-inline:auto;margin-bottom:22px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:14px 28px;background:var(--carbon);color:#fff;font-weight:700;font-size:19px;text-decoration:none;border:2px solid var(--carbon);position:relative;overflow:hidden;isolation:isolate;transition:color .35s var(--ease);max-width:420px;margin-inline:auto}
+.btn::before{content:"";position:absolute;inset:0;background:#fff;transform:translateX(-101%);transition:transform .4s var(--ease);z-index:-1}
 .btn:hover,.btn:focus-visible{color:var(--carbon)}
 .btn:hover::before,.btn:focus-visible::before{transform:none}
 .btn:focus-visible{outline:3px solid var(--carbon);outline-offset:3px}
-.btn svg{width:22px;height:22px;flex:none}
-.cierre .btn{max-width:460px}
+.btn svg{width:24px;height:24px;flex:none}
 
 /* Pie */
-footer{border-top:1px solid var(--line);padding-block:26px;color:var(--muted);font-size:16px}
+footer{padding-block:26px;color:var(--muted);font-size:16px;background:var(--crudo)}
 footer a{color:var(--carbon);font-weight:600}
 
 /* Barra fija en móvil */
@@ -108,134 +136,173 @@ footer a{color:var(--carbon);font-weight:600}
 .bar a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .bar svg{width:22px;height:22px}
 
-@media (min-width:760px){
+@media (min-width:860px){
   body{padding-bottom:0}
   .bar{display:none}
-  .photo{height:180px}
-  .plat{grid-template-columns:1fr 1fr;gap:22px}
-  .resumen{padding:28px 30px}
-  .resumen ul{grid-template-columns:1fr 1fr;gap:20px 30px}
-  .resumen li:first-child{grid-column:1/-1}
-  .inv{padding:34px 34px}
+  .hero-grid{grid-template-columns:1.15fr .85fr;grid-template-areas:"txt pic" "box pic";gap:26px 48px;align-items:start}
+  .hero-pic{height:100%;min-height:440px}
+  .hero-pic img{object-position:50% 50%}
+  .resumen{padding:26px 28px}
+  .tiras{grid-template-columns:repeat(4,1fr);gap:14px}
+  .tiras img:nth-child(4){display:block}
+  .cols{grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+  .plat{grid-template-columns:repeat(3,1fr);gap:22px}
+  .inv .in{grid-template-columns:1fr 1fr;gap:20px 56px;align-items:start}
+  .inv .in>h2,.inv .in>.big{grid-column:1}
+  .inv .in .right{grid-column:2;grid-row:1/span 3}
 }
 @media (prefers-reduced-motion:reduce){.btn,.btn::before{transition:none}}
 </style>
 </head>
 <body>
 
+<div class="greca" aria-hidden="true"></div>
 <div class="top"><div class="wrap">
-  <img src="../wp-content/themes/nia-telar/assets/img/nia-logo.png" alt="Nia Design" width="40" height="40">
-  <span>Nia Design · Textiles José Mendoza</span>
+  <img src="../wp-content/themes/nia-telar/assets/img/nia-logo.png" alt="Nia Design" width="54" height="54">
+  <div><b>Nia Design</b><small>Textiles José Mendoza</small></div>
 </div></div>
 
 <main>
 <header class="wrap hero">
-  <h1>Propuesta: tienda en línea para Nia Design</h1>
-  <p>Preparada para José Mendoza · <mark>[fecha]</mark></p>
+  <div class="hero-grid">
+    <div class="hero-txt">
+      <h1>Propuesta: tienda en línea para Nia Design</h1>
+      <p>Preparada para José Mendoza · 16 de diciembre de 2026</p>
+    </div>
+    <aside class="hero-box resumen" aria-labelledby="resumen-t">
+      <h2 id="resumen-t">En resumen</h2>
+      <ul>
+        <li>Tienda completa con sus 100 piezas, fotos con ajuste básico, pagos, envíos, dominio e Instagram y Facebook conectados</li>
+        <li><b>Inversión</b><span class="precio">$9,500 MXN</span>en 3 pagos ($3,500 · $3,000 · $3,000)</li>
+        <li><b>Mensualidad de la plataforma, aparte</b>Shopify desde $399/mes · Tiendanube desde <mark>[monto]</mark>/mes (WooCommerce no tiene mensualidad de plataforma, solo hosting)</li>
+        <li><b>Tiempo</b>Lista en 10 días desde que tengo todo su material. Si hay ajustes que requieran más trabajo, la fecha puede extenderse.</li>
+      </ul>
+    </aside>
+    <div class="hero-pic"><img src="../wp-content/themes/nia-telar/assets/img/tapete-tradicional-80x150-grecas-zapotecas.jpg" alt="Tapete zapoteco tejido a mano por Nia Design" width="461" height="577"></div>
+  </div>
 </header>
 
-<div class="wrap">
-  <aside class="resumen" aria-labelledby="resumen-t">
-    <h2 id="resumen-t">En resumen</h2>
-    <ul>
-      <li>Tienda completa con sus 100 piezas, fotos con ajuste básico, pagos, envíos, dominio e Instagram y Facebook conectados</li>
-      <li><b>Inversión</b><span class="precio">$9,500 MXN</span>en 3 pagos ($3,500 · $3,000 · $3,000)</li>
-      <li><b>Mensualidad de la plataforma, aparte</b>Shopify desde $399/mes (WooCommerce no tiene mensualidad de plataforma, solo hosting)</li>
-      <li><b>Tiempo</b>Lista en aproximadamente una semana desde que platicamos los detalles</li>
-    </ul>
-  </aside>
-</div>
-<div class="wrap">
-  <div class="photo photo--after"><img src="../wp-content/themes/nia-telar/assets/img/tapete-organico-ambientado-sala.jpg" alt="Tapete zapoteco tejido a mano de Nia Design" width="880" height="150"></div>
-</div>
-
-<section class="wrap" aria-labelledby="objetivo">
-  <h2 id="objetivo">Objetivo</h2>
-  <p>Que sus tapetes se vendan en línea, a clientes de México y del extranjero, sin contestar precio por precio en Instagram: el cliente ve el tapete, elige y paga a cualquier hora.</p>
-</section>
-
-<section class="wrap" aria-labelledby="incluye">
-  <h2 id="incluye">Qué incluye</h2>
-  <ul class="checks">
-    <li>Tienda con la marca Nia y su logo, adaptada a celular</li>
-    <li>Carga de sus aproximadamente 100 productos con las fotos, medidas, precios y descripciones que usted me pase, en categorías y colecciones. Incluye ajuste básico de fotos</li>
-    <li>Configuración de pagos y envíos</li>
-    <li>Conexión con su dominio niadesign.com.mx</li>
-    <li>Conexión con su Instagram y Facebook para etiquetar productos (sujeta a los requisitos de Meta)</li>
-    <li>Una capacitación por videollamada para que usted suba productos nuevos</li>
-    <li>30 días de soporte después de publicar: si algo falla, yo me encargo</li>
-    <li>2 rondas de ajustes de diseño</li>
-  </ul>
-</section>
-
-<section class="wrap" aria-labelledby="noincluye">
-  <h2 id="noincluye">Qué no incluye</h2>
-  <p style="margin-bottom:14px;color:var(--muted)">Se cotiza aparte:</p>
-  <ul class="nots">
-    <li>Versión en inglés <mark>[precio]</mark></li>
-    <li>Redacción de descripciones o fotografía desde cero</li>
-    <li>Nuevas secciones o rediseños después de publicar</li>
-    <li>Soporte después de los 30 días, por servicio y sin cuotas mensuales</li>
-  </ul>
-</section>
-
-<section class="wrap" aria-labelledby="plataforma">
-  <h2 id="plataforma">Elija su plataforma</h2>
-  <div class="plat">
-    <article class="card rec">
-      <span class="tag">Recomendada</span>
-      <h3>A. Shopify</h3>
-      <p class="cost">Desde $399/mes</p>
-      <p>Se configura una vez y queda lista, sin preocuparse por actualizaciones. Cobra con tarjeta, OXXO y PayPal, genera guías de envío y se administra desde el celular. La mejor para vender en inglés y al extranjero.</p>
-    </article>
-    <article class="card">
-      <h3>B. WooCommerce (WordPress)</h3>
-      <p class="cost">Sin mensualidad de plataforma, solo hosting <mark>[monto]</mark></p>
-      <p>Muy flexible y cualquier desarrollador de WordPress podría apoyarle. Requiere actualizaciones periódicas: después de los 30 días puede hacerlas usted con una guía sencilla, encargármelas por servicio o con otro desarrollador.</p>
-    </article>
+<section class="alt" aria-labelledby="objetivo">
+  <div class="wrap">
+    <div class="obj">
+      <h2 id="objetivo">Objetivo</h2>
+      <p>Que sus tapetes se vendan en línea, a clientes de México y del extranjero, sin contestar precio por precio en Instagram: el cliente ve el tapete, elige y paga a cualquier hora.</p>
+    </div>
+    <div class="tiras" aria-hidden="true">
+      <img src="../wp-content/themes/nia-telar/assets/img/tapete-ajedrez-mostaza-240x450.jpg" alt="" loading="lazy" width="300" height="300">
+      <img src="../wp-content/themes/nia-telar/assets/img/tapete-ovalado-azul-crudo-taller.jpg" alt="" loading="lazy" width="300" height="300">
+      <img src="../wp-content/themes/nia-telar/assets/img/tapete-80x150-geometrico-naranja-gris.jpg" alt="" loading="lazy" width="300" height="300">
+      <img src="../wp-content/themes/nia-telar/assets/img/tapete-redondo-natural-jaspe.jpg" alt="" loading="lazy" width="300" height="300">
+    </div>
   </div>
 </section>
 
-<section class="inv" aria-labelledby="inversion" style="padding-inline:0">
+<section aria-labelledby="incluye">
+  <div class="wrap cols">
+    <div>
+      <h2 id="incluye">Qué incluye</h2>
+      <ul class="checks">
+        <li>Tienda con la marca Nia y su logo, adaptada a celular</li>
+        <li>Carga de sus aproximadamente 100 productos con las fotos, medidas, precios y descripciones que usted me pase, en categorías y colecciones. Incluye ajuste básico de fotos</li>
+        <li>Configuración de pagos y envíos</li>
+        <li>Conexión con su dominio niadesign.com.mx</li>
+        <li>Conexión con su Instagram y Facebook para etiquetar productos (sujeta a los requisitos de Meta)</li>
+        <li>Una capacitación por videollamada para que usted suba productos nuevos</li>
+        <li>30 días de soporte después de publicar: si algo falla, yo me encargo</li>
+        <li>2 rondas de ajustes de diseño</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h2>Qué no incluye</h2>
+      <p class="sub">Se cotiza aparte:</p>
+      <ul class="nots">
+        <li>Redacción de descripciones o fotografía desde cero</li>
+        <li>Nuevas secciones o rediseños después de publicar</li>
+        <li>Soporte después de los 30 días, por servicio y sin cuotas mensuales</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="orn" aria-hidden="true"><span></span><svg viewBox="0 0 96 24"><path class="o-stitch" d="M0 12h30M66 12h30"/><path class="o-knot" d="M33 12l3-3 3 3-3 3zM57 12l3-3 3 3-3 3z"/><path class="o-dia" d="M46 2h4v2h2v2h2v2h2v2h2v4h-2v2h-2v2h-2v2h-2v2h-4v-2h-2v-2h-2v-2h-2v-2h-2v-4h2V8h2V6h2V4h2z"/><path class="o-core" d="M47 9h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg><span></span></div>
+
+<section aria-labelledby="plataforma">
   <div class="wrap">
+    <h2 id="plataforma">Elija su plataforma</h2>
+    <div class="plat">
+      <article class="card rec">
+        <span class="tag">Recomendada</span>
+        <span class="ltr" aria-hidden="true">A</span>
+        <h3>Shopify</h3>
+        <p class="cost">Desde $399/mes</p>
+        <p>Se configura una vez y queda lista, sin preocuparse por actualizaciones. Cobra con tarjeta, OXXO y PayPal, genera guías de envío y se administra desde el celular. La mejor para vender al extranjero.</p>
+      </article>
+      <article class="card">
+        <span class="ltr" aria-hidden="true">B</span>
+        <h3>Tiendanube</h3>
+        <p class="cost">Desde <mark>[monto]</mark>/mes</p>
+        <p>Plataforma de tiendas en línea muy usada en México, en español y que se administra desde el celular. El plan gratuito no permite personalizar el diseño, así que para dejarla con la marca Nia se necesita un plan de pago <mark>[confirmar plan]</mark>.</p>
+      </article>
+      <article class="card">
+        <span class="ltr" aria-hidden="true">C</span>
+        <h3>WooCommerce (WordPress)</h3>
+        <p class="cost">Sin mensualidad de plataforma, solo hosting <mark>[monto]</mark></p>
+        <p>Muy flexible y cualquier desarrollador de WordPress podría apoyarle. Requiere actualizaciones periódicas: después de los 30 días puede hacerlas usted con una guía sencilla, encargármelas por servicio o con otro desarrollador.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="inv" aria-labelledby="inversion">
+  <div class="greca" aria-hidden="true"></div>
+  <div class="wrap in">
     <h2 id="inversion">Inversión</h2>
     <p class="big">$9,500 MXN</p>
-    <p>Si requiere factura se agrega IVA <mark>[confirmar]</mark></p>
-    <ul class="pagos">
-      <li><b>$3,500</b><span>para arrancar</span></li>
-      <li><b>$3,000</b><span>a la mitad <mark>[definir hito]</mark></span></li>
-      <li><b>$3,000</b><span>al entregar</span></li>
-    </ul>
-    <p class="garantia">Garantía: no paga el último pago hasta que la tienda esté lista y le guste.</p>
+    <div class="right">
+      <p style="margin-bottom:16px">Si requiere factura se agrega IVA <mark>[confirmar]</mark></p>
+      <ul class="pagos">
+        <li><b>$3,500</b><span>para arrancar</span></li>
+        <li><b>$3,000</b><span>a la mitad <mark>[definir hito]</mark></span></li>
+        <li><b>$3,000</b><span>al entregar</span></li>
+      </ul>
+      <p class="garantia" style="margin-top:20px"><b>Garantía:</b> no paga el último pago hasta que la tienda esté lista y le guste.</p>
+    </div>
   </div>
 </section>
 
-<section class="wrap" aria-labelledby="aparte">
-  <h2 id="aparte">Costos aparte</h2>
-  <ul class="checks">
-    <li>Mensualidad de la plataforma (se paga directo a ella) y hosting en WooCommerce</li>
-    <li>Comisión del procesador de pagos por cada venta con tarjeta</li>
-    <li>Paquetería por cada envío</li>
-    <li>Renovación anual del dominio</li>
-  </ul>
+<section aria-labelledby="aparte">
+  <div class="wrap">
+    <h2 id="aparte">Costos aparte</h2>
+    <ul class="checks">
+      <li>Mensualidad de la plataforma (se paga directo a ella) y hosting en WooCommerce</li>
+      <li>Comisión del procesador de pagos por cada venta con tarjeta</li>
+      <li>Paquetería por cada envío</li>
+      <li>Renovación anual del dominio</li>
+    </ul>
+  </div>
 </section>
 
-<section class="wrap" aria-labelledby="como">
-  <h2 id="como">Cómo trabajamos</h2>
-  <ol class="pasos">
-    <li>Platicamos los detalles y me pasa la información.</li>
-    <li>Cargo y configuro la tienda.</li>
-    <li>Usted la revisa y hacemos los ajustes.</li>
-    <li>Pago final, entrega y capacitación.</li>
-  </ol>
+<section class="alt" aria-labelledby="como">
+  <div class="wrap">
+    <h2 id="como">Cómo trabajamos</h2>
+    <ol class="pasos">
+      <li>Platicamos los detalles y me pasa la información.</li>
+      <li>Cargo y configuro la tienda.</li>
+      <li>Usted la revisa y hacemos los ajustes.</li>
+      <li>Pago final, entrega y capacitación.</li>
+    </ol>
+    <p class="plazo"><b>Tiempo:</b> 10 días a partir de que tengo todo su material (fotos, medidas, precios y descripciones). Si hay ajustes que requieran más trabajo, la fecha puede extenderse.</p>
+  </div>
 </section>
 
-<section class="wrap cierre" aria-labelledby="cierre">
-  <h2 id="cierre">Dígame qué opción le acomoda y le confirmo fecha de inicio.</h2>
-  <a class="btn" href="https://wa.me/526865427874?text=Hola%20Erick%2C%20vi%20la%20propuesta%20de%20la%20tienda%20de%20Nia%20Design%20y%20me%20gustar%C3%ADa%20avanzar%20con%20la%20opci%C3%B3n%3A%20" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.02L2 22l5.1-1.34A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.13 15.07l-.3-.18-3.02.8.81-2.94-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 3.9c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5s1.07 2.9 1.22 3.1c.15.2 2.06 3.3 5.1 4.5 2.52 1 3.03.8 3.58.75.55-.05 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.66-1.62-.92-2.2-.24-.56-.48-.5-.67-.5Z"/></svg>
-    Avanzar por WhatsApp
-  </a>
+<section class="cierre" aria-labelledby="cierre">
+  <div class="wrap">
+    <h2 id="cierre">Dígame qué opción le acomoda y le confirmo fecha de inicio.</h2>
+    <a class="btn" href="https://wa.me/526865427874?text=Hola%20Erick%2C%20vi%20la%20propuesta%20de%20la%20tienda%20de%20Nia%20Design%20y%20me%20gustar%C3%ADa%20avanzar%20con%20la%20opci%C3%B3n%3A%20" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.02L2 22l5.1-1.34A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.13 15.07l-.3-.18-3.02.8.81-2.94-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 3.9c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5s1.07 2.9 1.22 3.1c.15.2 2.06 3.3 5.1 4.5 2.52 1 3.03.8 3.58.75.55-.05 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.66-1.62-.92-2.2-.24-.56-.48-.5-.67-.5Z"/></svg>
+      Avanzar por WhatsApp
+    </a>
+  </div>
 </section>
 </main>
 
